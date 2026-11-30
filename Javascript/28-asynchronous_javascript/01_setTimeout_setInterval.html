@@ -1,34 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>setTimeout and setInterval</title>
-</head>
-<body>
+    <style>
+      body {
+        background-color: black;
+      }
+    </style>
+  </head>
+  <body>
     <script>
-        console.log('Start');
+      // normal
+      /* console.log("Start"); //
+      setTimeout(() => {
+        console.log("4 sec timer");
+      }, 4000);
+      console.log("end"); // */
 
-        // 1
-        const task = setTimeout((say) => {
-            console.log('7 seconds completed.');
-        }, 7000);
+      // intermediate 1
+      /* console.log("Start"); //
+      const printA = "3 seconds completed.";
+      let flag1;
+      function myfunc(a) {
+        console.log(a);
+        flag1 = 1;
+      }
+      const task1 = setTimeout(myfunc, 3000, printA);
+      console.log(flag1);
+      console.log("End"); // */
 
-        // 2
-        const print = '3 seconds completed.'
-        let flag;
-        function myfunc(a) {
-            console.log(a);
-            flag = 1;
-        };
-        const task1 = setTimeout(myfunc, 3000, print);
-
-        console.log('End');
-
-        if (flag === 1){ // this is syncronous code and will not complete
-            console.log('completed');
-        };
-
+      // intermediate 2
+      console.log("start"); //
+      const timer01 = setTimeout(() => {
+        console.log("won't finish 5 sec");
+      }, 5000);
+      console.log("end 1"); //
+      const timer02 = setTimeout(() => {
+        console.log('"timer01" stoped by timer02 2 sec');
+        clearTimeout(timer01);
+      }, 2000);
+      console.log("end 2"); //
     </script>
-</body>
+  </body>
 </html>
