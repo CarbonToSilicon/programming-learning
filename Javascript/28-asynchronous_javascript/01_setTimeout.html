@@ -12,6 +12,8 @@
   </head>
   <body>
     <script>
+      //eg. -> const timeoutID = setTimeout(callback, delay, arg1, arg2, ...);
+
       // normal
       /* console.log("Start"); //
       setTimeout(() => {
@@ -27,21 +29,35 @@
         console.log(a);
         flag1 = 1;
       }
-      const task1 = setTimeout(myfunc, 3000, printA);
+      const task1 = setTimeout(myfunc, 3000, printA); // runs after the current callstack clears
       console.log(flag1);
       console.log("End"); // */
 
       // intermediate 2
-      console.log("start"); //
+      /* console.log("start"); //
       const timer01 = setTimeout(() => {
         console.log("won't finish 5 sec");
       }, 5000);
       console.log("end 1"); //
       const timer02 = setTimeout(() => {
-        console.log('"timer01" stoped by timer02 2 sec');
+        console.log('"timer01" stoped by timer02 2.5 sec');
         clearTimeout(timer01);
-      }, 2000);
-      console.log("end 2"); //
+      }, 2500);
+      console.log("end 2"); // */
+
+      // advanced
+      console.log("start");
+      const timeTest = setTimeout(() => {
+        console.log("i'am too late (Timer)");
+      }, 3000);
+      let startDate = new Date().getTime();
+      let endDate = startDate;
+      console.log("end 1 " + endDate);
+      while (endDate < startDate + 10000) {
+        endDate = new Date().getTime();
+        //console.log(endDate);
+      }
+      console.log("end 2 " + endDate);
     </script>
   </body>
 </html>
