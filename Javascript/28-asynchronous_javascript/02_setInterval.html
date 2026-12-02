@@ -12,7 +12,40 @@
   </head>
   <body>
     <script>
-      // setInterval();
+      //eg. -> const intervalID = setInterval(callback, delay, arg1, arg2, ...);
+
+      // beginner
+      /* console.log("start"); //
+      let count = 0;
+      const intervalID = setInterval(() => {
+        count++;
+        console.log("timer " + count);
+        if (count === 10) {
+          clearInterval(intervalID);
+        }
+      }, 1000);
+      console.log("end"); // */
+
+      // intermediate
+      console.log("start");
+      let countA = 0;
+      const intervalID = setInterval(() => {
+        console.log("__");
+        countA++;
+        if (countA === 13) {
+          clearInterval(intervalID);
+        }
+      }, 1);
+      console.log("end 1");
+      let countB = 0;
+      const intervalID02 = setInterval(() => {
+        console.log("|");
+        countB++;
+        if (countB === 12) {
+          clearInterval(intervalID02);
+        }
+      }, 1);
+      console.log("end 2");
     </script>
   </body>
 </html>

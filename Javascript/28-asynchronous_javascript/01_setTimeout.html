@@ -45,10 +45,10 @@
       }, 2500);
       console.log("end 2"); // */
 
-      // advanced
-      console.log("start");
+      // advanced 1
+      /* console.log("start");
       const timeTest = setTimeout(() => {
-        console.log("i'am too late (Timer)");
+        console.log("i'am too late (Timer 3 sec)");
       }, 3000);
       let startDate = new Date().getTime();
       let endDate = startDate;
@@ -57,7 +57,34 @@
         endDate = new Date().getTime();
         //console.log(endDate);
       }
-      console.log("end 2 " + endDate);
+      console.log("end 2 " + endDate); */
+
+      // advanced 2
+      /* console.log("start"); //
+
+      const mytimer = setTimeout(() => {
+        const mytimer2 = setTimeout(() => {
+          console.log("child, timer 2");
+          clearTimeout(mytimer);
+        }, 5000);
+        console.log("parent, timer 1");
+      }, 6000);
+
+      console.log("end"); // */
+
+      // advanced 3
+      console.log("start");
+      const time001 = setTimeout(() => {
+        console.log("i am timer001 3 sec");
+      }, 3000);
+      console.log("end 1");
+      const time002 = setTimeout(() => {
+        console.log("i am timer002 5 sec");
+      }, 5000);
+      console.log("end 2");
+      const time003 = setTimeout(() => {
+        console.log("i am timer003 1 sec");
+      }, 1000);
     </script>
   </body>
 </html>
