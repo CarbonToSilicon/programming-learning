@@ -27,7 +27,7 @@
       console.log("end"); // */
 
       // intermediate
-      console.log("start");
+      /* console.log("start");
       let countA = 0;
       const intervalID = setInterval(() => {
         console.log("___");
@@ -45,7 +45,62 @@
           clearInterval(intervalID02);
         }
       }, 1200);
-      console.log("end 2");
+      console.log("end 2"); */
+
+      // intermediate 2
+      /* let remaining = 10;
+      function JET() {
+        if (remaining <= 0) {
+          console.log("Done!");
+          clearInterval(countDown);
+        } else {
+          console.log(`Time left: ${remaining}s`);
+        }
+        remaining -= 1;
+      }
+      const countDown = setInterval(JET, 1000); */
+
+      // advanced copied and do not understand
+      function pollTodo(url, intervalMs = 3000, maxAttempts = 5) {
+        let isChecking = false;
+        let attempts = 0;
+
+        const intervalId = setInterval(async () => {
+          if (isChecking) return;
+          isChecking = true;
+          attempts += 1;
+
+          try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+
+            console.log(`Attempt ${attempts}:`, data);
+
+            if (data.completed || attempts >= maxAttempts) {
+              clearInterval(intervalId);
+              console.log("Polling stopped");
+            }
+          } catch (err) {
+            console.error("Polling error:", err);
+          } finally {
+            isChecking = false;
+          }
+        }, intervalMs);
+
+        return () => clearInterval(intervalId);
+      }
+
+      // Run it (stops after 5 polls since todo #1 has completed: false)
+      const stopPolling = pollTodo(
+        // "https://jsonplaceholder.typicode.com/todos/1",
+        // // is a free public test endpoint that returns JSON without needing an API key
+        // "https://jsonplaceholder.typicode.com/posts/1",
+        "https://httpbin.org/get",
+        // "https://httpbin.org/get",
+        // Echoes back request details (headers, query params, URL) as JSON for testing HTTP requests
+        2000,
+      );
     </script>
   </body>
 </html>
