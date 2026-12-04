@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Callbacks and Callback Hell</title>
+  </head>
+  <body>
+    <script>
+      function getData(dataID, getNextData) {
+        console.log(`fetching data${arguments[0]}...`);
+        // 1.5s
+        setTimeout(() => {
+          console.log("data", dataID);
+          if (getNextData) {
+            getNextData();
+          }
+        }, 1500);
+      }
+      //          | - callback (a function passed as an argument of another function)
+      getData(1, () => {
+        getData(2, () => {
+          getData(3, () => {
+            getData(4, () => {
+              getData(5, () => {
+                getData(6, () => {
+                  getData(7); // -- Callback Hell/ pyramid of Doom
+                });
+              });
+            });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
