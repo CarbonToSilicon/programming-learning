@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promises</title>
+  </head>
+  <body>
+    <script>
+      const fetchData = new Promise((resolve, reject) => {
+        console.log("fetching data...");
+        setTimeout(() => {
+          const status = Math.random() > 0.4;
+          if (status) {
+            resolve({ done: status });
+          } else {
+            reject("there was some error");
+          }
+        }, 2000);
+      });
+
+      fetchData
+        .then((result) => {
+          console.log(result);
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+
+      console.log("global execution context code");
+    </script>
+  </body>
+</html>
