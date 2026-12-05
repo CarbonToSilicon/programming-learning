@@ -5,9 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Promises</title>
   </head>
+  <style>
+    body {
+      background-color: #7a7a7a;
+    }
+  </style>
   <body>
     <script>
-      const fetchData = new Promise((resolve, reject) => {
+      "use strict";
+
+      // 1. creating the Promise (Producer)
+      /* DEFINE myPromise AS NEW PROMISE WITH (resolve, reject):
+        START asynchronous background work (e.g., network request, timer)
+
+        WHEN work finishes:
+          IF operation succeeded THEN
+              CALL resolve(resultData)   // Sets state to FULFILLED
+          ELSE
+              CALL reject(errorReason)   // Sets state to REJECTED
+          END IF
+      END PROMISE */
+
+      // 2. consuming with chaining(.then/.catch)
+      /* TAKE myPromise
+        THEN ON SUCCESS (resultData):
+          PROCESS resultData
+          RETURN nextTaskPromise         // Chains another async step
+        THEN ON NEXT SUCCESS (nextResult):
+          USE nextResult
+        CATCH ON ANY FAILURE (errorReason):
+          HANDLE errorReason
+        FINALLY (ALWAYS):
+          RUN cleanup actions (e.g., hide loading spinner) */
+
+      // *******************************************************
+      //                                             |- callback functions
+      /* const fetchData = new Promise(function (resolve, reject) {
         console.log("fetching data...");
         setTimeout(() => {
           const status = Math.random() > 0.4;
@@ -27,7 +60,54 @@
           console.error(error);
         });
 
-      console.log("global execution context code");
+      console.log("most outer syncronous code ran"); */
+      // ******************************************************
+
+      function getUserData(userId) {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            if (typeof userId !== "string" || userId.trim() === "") {
+              return reject(new Error("Invalid user ID"));
+            }
+            const data1 = [
+              { id: "0001A", name: "Aarav", role: "Developer" },
+              { id: "0002A", name: "Abhishek", role: "Developer" },
+              { id: "0003A", name: "Ajay", role: "Network Engineer" },
+              { id: "0004A", name: "Arpita", role: "Product Manager" },
+              { id: "0005A", name: "Akash", role: "Software Engineer" },
+              { id: "0006A", name: "Anjali", role: "UI/UX Designer" },
+            ];
+
+            const user = data1.find((item) => item.id === userId);
+            if (user) {
+              resolve(user);
+            } else {
+              reject(new Error("User not available"));
+            }
+          }, 0);
+        });
+      }
+
+      getUserData("0009A")
+        //      |- can use any name
+        .then((userData) => {
+          console.log("User ID:", userData.id);
+          const user = { Uname: userData.name, Urole: userData.role };
+          return user;
+        })
+        .then((user) => {
+          console.log("User fetched:", user.Uname);
+          return user; // passed to the next .then()
+        })
+        .then((user) => {
+          console.log("User role:", user.Urole);
+        })
+        .catch((error) => {
+          console.error("Error:", error.message);
+        })
+        .finally(() => {
+          console.log("Request finished.");
+        });
     </script>
   </body>
 </html>
