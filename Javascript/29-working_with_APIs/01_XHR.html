@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XMLHTTPRequest</title>
+  </head>
+  <body>
+    <script>
+      // normal use
+      const url01 = "https://jsonplaceholder.typicode.com/users/9";
+      const xhr01 = new XMLHttpRequest();
+      xhr01.open("GET", url01);
+      xhr01.onload = () => {
+        console.log(xhr01.response);
+      };
+      xhr01.onerror = () => console.log(new Error("Request failed"));
+      xhr01.send();
+
+      // better use with GET and POST
+      function getUsers(method, url, data = null) {
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open(method, url);
+          xhr.responseType = "json"; // to get data in js object form not json
+          xhr.onload = () => {
+            resolve([xhr.status, xhr.response]);
+          };
+          xhr.onerror = () => reject(new Error("Request failed"));
+          if (data) {
+            xhr.setRequestHeader(
+              "Content-Type",
+              "application/json; charset=UTF-8",
+            );
+            xhr.send(JSON.stringify(data)); // it should be after setting every reqest parameters and event listeners
+          } else {
+            xhr.send();
+          }
+        });
+      }
+      async function main(method, url, data = null) {
+        try {
+          const [status, responseData] = await getUsers(method, url, data); // Waits here until data arrives
+          console.log("Status code:", status);
+          console.log("Data outside:", responseData);
+        } catch (error) {
+          console.log("Error", error.message);
+        }
+      }
+      const myurl = "https://jsonplaceholder.typicode.com/users";
+      const mydata = { id: 10, name: "Ram Lal", username: "ramlal" };
+      main("POST", myurl, mydata); // it does not update in the server because it is a fake server that returns the data back to us
+      main("GET", myurl);
+    </script>
+  </body>
+</html>
