@@ -47,10 +47,14 @@
           console.log("Error", error.message);
         }
       }
-      const myurl = "https://jsonplaceholder.typicode.com/users";
+      const myurl1 = "https://jsonplaceholder.typicode.com/users";
+      // https://6b182ba2130972d84bdd1526.mockapi.io/app/users/myusers
+      const myurl2 =
+        "https://6b182ba2130972d84bdd1526.mockapi.io/app/users/myusers";
       const mydata = { id: 10, name: "Ram Lal", username: "ramlal" };
-      main("POST", myurl, mydata); // it does not update in the server because it is a fake server that returns the data back to us
-      main("GET", myurl);
+      main("POST", myurl1, mydata); // it does not update in the server because it is a fake server that returns the data back to us
+      main("GET", myurl1);
+      main("GET", myurl2);
     </script>
   </body>
 </html>
