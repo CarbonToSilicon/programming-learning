@@ -6,6 +6,105 @@
     <title>fetch API (application programming interface)</title>
   </head>
   <body>
-    <script></script>
+    <script>
+      const data = fetch(
+        "https://6b182ba2130972d84bdd1526.mockapi.io/app/users/myusers",
+      )
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Could not fetch data.");
+          }
+          console.log(response);
+          return response.json();
+        })
+        .then((data) => {
+          console.log(data);
+        })
+        .catch((error) => {
+          if (error) {
+            console.error("Catch", error.message);
+          }
+        });
+
+      async function apicall(userId, apiFetchMethod, userData) {
+        try {
+          let url = `https://6b182ba2130972d84bdd1526.mockapi.io/app/users/myusers`;
+          let response;
+          let ourMessage;
+          if (apiFetchMethod === "POST") {
+            response = await fetch(url, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(userData),
+            });
+            ourMessage = "User data posted: ";
+          } else if (apiFetchMethod === "PUT") {
+            response = await fetch(url + "/" + userId, {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(userData),
+            });
+            ourMessage = "User data replaced: ";
+          } else if (apiFetchMethod === "PATCH") {
+            response = await fetch(url + "/" + userId, {
+              method: "PATCH",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(userData),
+            });
+            ourMessage = "User data updated: ";
+          } else if (apiFetchMethod === "GET") {
+            response = await fetch(url + "/" + userId);
+            ourMessage = "User data fetched: ";
+          } else if (apiFetchMethod === "DELETE") {
+            response = await fetch(url + "/" + userId, { method: "DELETE" });
+            ourMessage = "User data deleted: ";
+          }
+          if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+          }
+          const header = Object.fromEntries(response.headers.entries());
+          const rawText = await response.json();
+          const userInfo = rawText ? rawText : { deleted: true, id: userId };
+
+          // console.log(header);
+          console.log(ourMessage, userInfo);
+          return userInfo;
+        } catch (error) {
+          console.log(error.message);
+        }
+      }
+      // apicall("", "POST", {
+      //   Country: "Nepal",
+      //   address: "Kathmandu",
+      //   avatar: "https://avatars.githubusercontent.com/u/67867578",
+      //   birthdate: "1962-04-07T05:59:09.308Z",
+      //   createdAt: new Date().toISOString(),
+      //   name: "Kali Bai",
+      //   recentIP: "e781:ecb7:a83a:c969:cdbd:2b03:3acd:a01e",
+      // });
+
+      // apicall("25", "GET");
+      // apicall("26", "DELETE");
+      // apicall("29", "GET");
+
+      // apicall("27", "PUT", {
+      //   Country: "Nepal",
+      //   address: "Kathmandu",
+      //   avatar: "https://avatars.githubusercontent.com/u/67867578",
+      //   birthdate: "1962-04-07T05:59:09.308Z",
+      //   createdAt: new Date().toISOString(),
+      //   name: "Kali Devi",
+      //   recentIP: "e781:ecb7:a83a:c969:cdbd:2b03:3acd:a01e",
+      // });
+      // apicall("27", "PATCH", {
+      //   name: "Kali Devi Rajput",
+      // });
+    </script>
   </body>
 </html>
