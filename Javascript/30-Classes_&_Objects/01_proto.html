@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>object prototype using __proto__</title>
+  </head>
+  <body>
+    <script>
+      const employee = {
+        calcTax() {
+          console.log(`Salary tax rate is 1%`);
+        },
+      };
+
+      const Ramesh = {
+        salary: 55000,
+      };
+
+      Ramesh.__proto__ = employee;
+
+      console.log(Ramesh);
+      console.log(Ramesh.salary);
+      console.log(Ramesh.calcTax);
+      Ramesh.calcTax();
+
+      const Lokesh = {
+        salary: 95000,
+        calcTax() {
+          // top priority
+          console.log(`Salary tax rate is 3%`);
+        },
+      };
+
+      Lokesh.__proto__ = employee;
+      Lokesh.calcTax();
+    </script>
+  </body>
+</html>
