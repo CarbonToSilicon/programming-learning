@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OOPs</title>
+  </head>
+  <body>
+    <script>
+      // 1. factory function (BAD PRACTICE)
+      function createCircle(radius) {
+        return {
+          radius,
+          draw: function () {
+            console.log(`draw circle with radius ${this.radius}`);
+          },
+        };
+      }
+
+      const circle1 = createCircle(4.76565);
+      console.log(circle1.radius);
+      circle1.draw();
+      const circle2 = createCircle(2.7);
+      console.log(circle2.radius);
+      circle2.draw();
+      console.log("");
+
+      // 2. constructor function (GOOD PRACTICE)
+      function Circle(radius) {
+        this.radius = radius;
+
+      }      // |- saves RAM
+      Circle.prototype.draw = function () {
+        console.log(`draw circle with radius ${this.radius}`);
+      }
+      
+      const another = new Circle(2.2);
+      another.draw();
+      console.log(another.radius);
+      console.log("");
+
+      // constructor properties
+      console.log(another.constructor);
+      console.log(circle1.constructor);
+
+      // let x = {}; // new Object();
+
+      // new String(); // '', "", ``
+      // new Boolean();
+      // new Number();
+
+      console.log("");
+
+      // functions are objects internally
+      const greet = new Function(
+        "greetWord",
+        `
+      this.greetWord = greetWord;
+      this.letsGreet = function() {
+      console.log(this.greetWord + ' ' + 'user!');
+      }
+      return this;
+      `,
+      );
+      greet.call({}, "Hey,").letsGreet();
+      new greet("Hello").letsGreet();
+      console.log("");
+    </script>
+  </body>
+</html>
