@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classes</title>
+</head>
+<body>
+  <script>
+    // 3. four Pillar of OOPs with class
+      // Base (Parent) class 
+    class Account {
+      // Static property (shared across the class itself, not instances)
+      static bankName = "Global Tech Bank";
+      
+      // a. Encapsulation
+      // Private field (strictly accessible only inside the class)
+      #balance;
+      #owner;
+
+      // constructor function (runs automatically when 'new Account(...)' is called)
+      constructor(owner, initialBalance = 0) {
+        // 'this' points to the brand-new object being created
+        this.owner = owner; // triggers the 'set owner()' setter below for validation
+        this.#balance = initialBalance; // sets private balance directly
+      }
+
+      // getter (allows reading private #owner like a normal property: acc.owner)
+      get owner() {
+        return this.#owner; 
+      }
+
+      // Setter (validates input before assigning to private #owner)
+      set owner(value) {
+        const trimmed = value.trim();
+        if (!trimmed) {
+          throw new Error("Account owner name cannot be empty.")
+        }
+        this.#owner = trimmed;
+      }
+
+      // Getter (formats and exposes private #balance safely as read-only)
+      get balance() {
+        return `$${this.#balance.toFixed(2)}`;
+      }
+
+      // b. abstraction (hides internal balance checks and math behind simple methods)
+      // instance method (called on individual account instances: acc.deposit(50))
+      deposit(amount) {
+        if (amount <= 0) {
+          console.log("Deposit amount must be positive.")
+          return;
+        }
+        this.#balance += amount;
+        console.log(`${this.#owner} deposited $${amount}. New balance is ${this.balance}`)
+      }
+
+      // Instance method (can be overridden by child classes for Polymorphism)
+      withdraw(amount) {
+        if (amount > this.#balance) {
+          console.log(`Insufficient funds for ${this.#owner}.`)
+          return false;
+        }
+        this.#balance -= amount;
+        // Uses 'this.balance' getter (no extra '$' needed since getter includes it)
+        console.log(`${this.#owner} withdrew $${amount}. Remaining: ${this.balance}`)
+        return true;
+      }
+
+      // Static method (called on the class itself: Account.bankInfo(), not on instances)
+      static bankInfo() {
+        // 'this' inside a static method refers to the Account class itself
+        return `Welcome to ${this.bankName}.`; 
+      }
+    }
+
+      // Child Class (c. Inheritance)
+    // 'extends' lets SavingsAccount inherit all properties & methods from Account
+    class SavingsAccount extends Account {
+      // Private field (belongs strictly to SavingsAccount, not accessible outside or even in Account)
+      #interestRate;
+
+      // Constructor method (runs automatically when 'new SavingsAccount(...)' is called)
+      constructor(owner, initialBalance, interestRate) {
+        // 'super()' calls the parent Account constructor; MUST be called before using 'this'
+        super(owner, initialBalance);
+        this.interestRate = interestRate;
+      }
+      
+      // Getter (allows reading private #interestRate like a normal property)
+      get interestRate() {
+        return this.#interestRate;
+      }
+
+      // Setter (validates interest rate before saving it to #interestRate)
+      set interestRate(rate) {
+        if (rate < 0 || rate > 5.2) {
+          throw new Error("Interest rate must be between 0 and 5.2");
+        }
+        this.#interestRate = rate;
+      }
+
+      // Instance method (specific to SavingsAccount instances)
+      addInterest() {
+        // Uses parent's public 'balance' getter since parent's '#balance' is private
+        const currentAmount = parseFloat(this.balance.replace('$', ''));
+        const interest = currentAmount * this.#interestRate;
+        this.deposit(interest); // calls inherited deposit() method from Account
+      }
+
+      // d. Polymorphism (Method Overriding)
+      // Overrides Account's withdraw() method with custom behavior for SavingsAccount
+      withdraw(amount) {
+        console.log("Processing savings withdrawal...");
+        // 'super.withdraw()' calls the parent class's version of withdraw()
+        return super.withdraw(amount);
+      }
+    }
+
+    // ---------------------------- Uses -------------------------------
+    console.log(Account.bankInfo());
+
+    const regularUser = new Account(" Rohan", 500);
+    console.log(regularUser.owner);
+    regularUser.owner = "Rohan Sharma"
+    console.log(regularUser.owner);
+    regularUser.deposit(230);
+    console.log(regularUser.balance);
+
+    const saver = new SavingsAccount("Priya", 1000, 0.05);
+    saver.interestRate = 0.07;
+    saver.addInterest();
+    saver.withdraw(100);
+  </script>
+</body>
+</html>
